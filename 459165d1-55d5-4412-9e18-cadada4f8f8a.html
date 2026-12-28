@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaithra TM — AI/ML Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Jaithra TM, AI/ML Developer & Software Engineer. Google Gemini Campus Ambassador at Thiagarajar College of Engineering.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0b0d17;
+            --bg-secondary: #111526;
+            --bg-card: #161b33;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #06b6d4;
+            --accent-glow: rgba(139, 92, 246, 0.25);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --glass-bg: rgba(22, 27, 51, 0.7);
+            --glass-border: rgba(139, 92, 246, 0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        ::selection { background: var(--accent-primary); color: #fff; }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+        }
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .neural-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            box-shadow: 0 0 12px var(--accent-primary), 0 0 24px rgba(139,92,246,0.3);
+        }
+        .glow-line {
+            stroke: var(--accent-primary);
+            stroke-width: 1;
+            stroke-opacity: 0.3;
+            fill: none;
+        }
+        .hero-visual-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+        }
+        .skill-tag {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent-secondary);
+            transition: all 0.3s ease;
+        }
+        .skill-tag:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            border-radius: 1.25rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .project-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: translateY(-4px);
+        }
+        .nav-link {
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .cta-btn {
+            padding: 0.75rem 1.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .cta-primary {
+            background: linear-gradient(135deg, var(--accent-primary), #7c3aed);
+            color: #fff;
+            border: none;
+        }
+        .cta-primary:hover {
+            box-shadow: 0 0 25px var(--accent-glow);
+            transform: scale(1.02);
+        }
+        .cta-outline {
+            background: transparent;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            color: var(--text-primary);
+        }
+        .cta-outline:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: var(--accent-primary);
+        }
+        .cta-ghost {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+        }
+        .cta-ghost:hover {
+            color: var(--text-primary);
+        }
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: var(--accent-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        @media (max-width: 768px) {
+            .section-title { font-size: 1.75rem; }
+            .hero-visual-container { min-height: 280px; }
+        }
+        #mobile-menu {
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 600px;
+            opacity: 1;
+        }
+        .progress-bar {
+            height: 4px;
+            background: rgba(139, 92, 246, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 2px;
+            transition: width 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+
+<header class="fixed top-0 left-0 w-full z-50 glass-card border-t-0 border-l-0 border-r-0 rounded-none" style="background: rgba(11,13,23,0.85); backdrop-filter: blur(24px);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+            <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center text-xs font-bold text-white">JT</span>
+                <span class="font-semibold text-lg hidden sm:block" style="font-family: 'Space Grotesk', sans-serif;">JAITHRA TM</span>
+            </div>
+            <nav class="hidden lg:flex items-center gap-6" id="desktop-nav">
+                <a class="nav-link" data-section="home">Home</a>
+                <a class="nav-link" data-section="about">About</a>
+                <a class="nav-link" data-section="experience">Experience</a>
+                <a class="nav-link" data-section="skills">Skills</a>
+                <a class="nav-link" data-section="projects">Projects</a>
+                <a class="nav-link" data-section="achievements">Achievements</a>
+                <a class="nav-link" data-section="research">Research</a>
+                <a class="nav-link" data-section="contact">Contact</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="https://github.com/Jaithra-dev" target="_blank" class="text-xl text-gray-400 hover:text-white transition-colors" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/jaithra-tm" target="_blank" class="text-xl text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <button class="cta-btn cta-primary text-xs py-2 px-4 hidden sm:inline-flex" id="nav-resume-btn">Resume <i class="fas fa-download text-xs"></i></button>
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl text-gray-400 hover:text-white transition-colors" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden pb-4">
+            <div class="flex flex-col gap-3 pt-2 border-t border-gray-700/30">
+                <a class="nav-link mobile-nav-link" data-section="home">Home</a>
+                <a class="nav-link mobile-nav-link" data-section="about">About</a>
+                <a class="nav-link mobile-nav-link" data-section="experience">Experience</a>
+                <a class="nav-link mobile-nav-link" data-section="skills">Skills</a>
+                <a class="nav-link mobile-nav-link" data-section="projects">Projects</a>
+                <a class="nav-link mobile-nav-link" data-section="achievements">Achievements</a>
+                <a class="nav-link mobile-nav-link" data-section="research">Research</a>
+                <a class="nav-link mobile-nav-link" data-section="contact">Contact</a>
+                <button class="cta-btn cta-primary text-sm py-2 px-4 mt-2" id="mobile-resume-btn">Download Resume <i class="fas fa-download text-xs"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+        <div class="neural-bg" id="hero-neural-bg"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="section-label tracking-widest">HELLO, I'M JAITHRA</span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                        Building Intelligent Systems.<br>
+                        <span class="gradient-text">Engineering What's Next.</span>
+                    </h1>
+                    <p class="text-lg text-gray-400 font-medium">AI/ML Developer | Software Engineer | Google Gemini Campus Ambassador</p>
+                    <p class="text-gray-400 max-w-xl text-base leading-relaxed">I'm a Computer Science Engineering student passionate about artificial intelligence, deep learning and software engineering. I build intelligent applications, explore emerging technologies and enjoy solving challenging problems through code.</p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button class="cta-btn cta-primary" data-section="projects">Explore My Work <i class="fas fa-arrow-right"></i></button>
+                        <button class="cta-btn cta-outline" id="hero-resume-btn">View Resume <i class="fas fa-file-alt"></i></button>
+                        <button class="cta-btn cta-ghost" data-section="contact">Let's Connect <i class="fas fa-envelope"></i></button>
+                    </div>
+                    <div class="flex flex-wrap gap-6 pt-4 text-sm">
+                        <div><span class="text-violet-400 font-semibold">Google</span> <span class="text-gray-400">Gemini Campus Ambassador</span></div>
+                        <div><span class="text-cyan-400 font-semibold">9.98/10</span> <span class="text-gray-400">Diploma CGPA</span></div>
+                        <div><span class="text-violet-400 font-semibold">50+</span> <span class="text-gray-400">DSA Problems Solved</span></div>
+                    </div>
+                </div>
+                <div class="hero-visual-container relative flex items-center justify-center">
+                    <canvas id="hero-canvas" class="w-full h-full" style="max-width: 550px; max-height: 450px;"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-[#0b0d17] to-transparent z-10"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-label">About Me</span>
+                <h2 class="section-title mt-2">Passion Driven by <span class="gradient-text">Intelligence</span></h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="space-y-5 text-gray-400 leading-relaxed">
+                    <p>I'm a Computer Science Engineering undergraduate at <span class="text-white font-medium">Thiagarajar College of Engineering</span>, Madurai, passionate about building intelligent systems, developing reliable software applications and exploring emerging technologies.</p>
+                    <p>With hands-on experience in AI/ML systems, medical image analysis, LLM verification and software development, I enjoy transforming complex technical ideas into practical applications.</p>
+                    <p>Currently serving as a <span class="text-violet-400 font-medium">Google Gemini Campus Ambassador</span>, I bridge the gap between cutting-edge AI technologies and the academic community. My academic journey includes a Diploma in Computer Engineering with a remarkable <span class="text-cyan-400 font-medium">CGPA of 9.98/10</span>.</p>
+                    <p>I thrive at the intersection of deep learning, generative AI, full-stack development and data analysis, continuously seeking opportunities to innovate and contribute to impactful projects.</p>
+                </div>
+                <div class="glass-card p-6 sm:p-8 space-y-6">
+                    <h3 class="text-xl font-semibold">Quick Facts</h3>
+                    <div id="about-facts" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="py-20 lg:py-28" style="background: var(--bg-secondary);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-label">Experience</span>
+                <h2 class="section-title mt-2">Professional <span class="gradient-text">Journey</span></h2>
+            </div>
+            <div id="experience-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-label">Expertise</span>
+                <h2 class="section-title mt-2">Technical <span class="gradient-text">Skills</span></h2>
+            </div>
+            <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-20 lg:py-28" style="background: var(--bg-secondary);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-label">Portfolio</span>
+                <h2 class="section-title mt-2">Featured <span class="gradient-text">Projects</span></h2>
+            </div>
+            <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-label">Milestones</span>
+                <h2 class="section-title mt-2">Achievements & <span class="gradient-text">Honors</span></h2>
+            </div>
+            <div id="achievements-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- RESEARCH INTERESTS -->
+    <section id="research" class="py-20 lg:py-28" style="background: var(--bg-secondary);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-label">Focus Areas</span>
+                <h2 class="section-title mt-2">Research <span class="gradient-text">Interests</span></h2>
+            </div>
+            <div id="research-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="section-label">Get In Touch</span>
+                <h2 class="section-title mt-2">Let's <span class="gradient-text">Connect</span></h2>
+            </div>
+            <div class="max-w-2xl mx-auto glass-card p-8 sm:p-12 text-center space-y-6">
+                <p class="text-gray-400">I'm always open to discussing AI/ML projects, internship opportunities, research collaborations, or anything tech-related. Feel free to reach out!</p>
+                <div id="contact-links" class="flex flex-col sm:flex-row items-center justify-center gap-4 text-lg"></div>
+                <p class="text-gray-500 text-sm pt-4">Madurai South, Tamil Nadu, India</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="py-10 border-t border-gray-800/40" style="background: var(--bg-secondary);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500 text-sm">
+        <p>&copy; 2025 Jaithra TM. Built with intelligence.</p>
+        <div class="flex gap-4">
+            <a href="https://github.com/Jaithra-dev" target="_blank" class="hover:text-white transition-colors" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/jaithra-tm" target="_blank" class="hover:text-white transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:jaithramanikandan@gmail.com" class="hover:text-white transition-colors" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ─── DATA LAYER ───
+
+const navItems = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "experience", label: "Experience" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "achievements", label: "Achievements" },
+    { id: "research", label: "Research Interests" },
+    { id: "contact", label: "Contact" }
+];
+
+const aboutFacts = [
+    { label: "Full Name", value: "Jaithra TM" },
+    { label: "Institution", value: "Thiagarajar College of Engineering" },
+    { label: "Degree", value: "B.E. Computer Science & Engineering" },
+    { label: "Year", value: "Second-year Undergraduate" },
+    { label: "Diploma CGPA", value: "9.98 / 10" },
+    { label: "Role", value: "Google Gemini Campus Ambassador" },
+    { label: "Location", value: "Madurai, Tamil Nadu, India" }
+];
+
+const experiences = [
+    {
+        title: "Google Gemini Campus Ambassador",
+        org: "Google",
+        period: "Present",
+        desc: "Bridging AI technologies with the academic community. Organizing events, workshops and discussions around Google's AI/ML tools and Gemini models."
+    },
+    {
+        title: "AI/ML Project Developer",
+        org: "Self-directed Research",
+        period: "2024 - Present",
+        desc: "Developing intelligent systems for medical image analysis, LLM verification and deep learning applications. Exploring generative AI and emerging technologies."
+    },
+    {
+        title: "Diploma in Computer Engineering",
+        org: "Polytechnic College",
+        period: "Completed with 9.98 CGPA",
+        desc: "Strong foundation in computer science fundamentals, programming, data structures, algorithms and software engineering principles."
+    }
+];
+
+const skillsData = [
+    { name: "Python", level: 92, color: "from-violet-500 to-purple-600" },
+    { name: "Java", level: 85, color: "from-cyan-500 to-blue-600" },
+    { name: "C / C++", level: 80, color: "from-violet-500 to-indigo-600" },
+    { name: "JavaScript", level: 78, color: "from-cyan-500 to-teal-500" },
+    { name: "Machine Learning", level: 88, color: "from-violet-500 to-purple-600" },
+    { name: "Deep Learning", level: 82, color: "from-cyan-500 to-blue-600" },
+    { name: "TensorFlow / PyTorch", level: 80, color: "from-violet-500 to-indigo-600" },
+    { name: "Generative AI & LLMs", level: 78, color: "from-cyan-500 to-teal-500" },
+    { name: "SQL / Databases", level: 85, color: "from-violet-500 to-purple-600" },
+    { name: "HTML / CSS / Tailwind", level: 88, color: "from-cyan-500 to-blue-600" },
+    { name: "Git / GitHub", level: 90, color: "from-violet-500 to-indigo-600" },
+    { name: "Data Analysis", level: 84, color: "from-cyan-500 to-teal-500" }
+];
+
+const projects = [
+    {
+        title: "AI-Powered Medical Image Analysis System",
+        desc: "Deep learning system for analyzing medical images to detect anomalies and assist diagnosis. Leverages convolutional neural networks and transfer learning.",
+        tech: ["Python", "TensorFlow", "OpenCV", "CNN"],
+        image: "https://picsum.photos/600/400?random=1",
+        github: "https://github.com/Jaithra-dev"
+    },
+    {
+        title: "LLM Output Verification Framework",
+        desc: "Framework for verifying and validating outputs from large language models. Implements consistency checks, factuality scoring and hallucination detection.",
+        tech: ["Python", "LLM APIs", "NLP", "PyTorch"],
+        image: "https://picsum.photos/600/400?random=2",
+        github: "https://github.com/Jaithra-dev"
+    },
+    {
+        title: "Smart Attendance System",
+        desc: "Automated attendance tracking system using face recognition and deep learning. Built with robust preprocessing and real-time detection capabilities.",
+        tech: ["Python", "OpenCV", "Face Recognition", "SQLite"],
+        image: "https://picsum.photos/600/400?random=3",
+        github: "https://github.com/Jaithra-dev"
+    },
+    {
+        title: "Job Portal Web Application",
+        desc: "Full-stack job portal enabling employers to post openings and job seekers to apply. Features advanced search, filtering and user profile management.",
+        tech: ["HTML/CSS", "JavaScript", "Node.js", "MongoDB"],
+        image: "https://picsum.photos/600/400?random=4",
+        github: "https://github.com/Jaithra-dev"
+    },
+    {
+        title: "E-Commerce Platform UI",
+        desc: "Modern, responsive e-commerce interface with product listings, shopping cart, user authentication and a polished checkout experience.",
+        tech: ["HTML/CSS", "JavaScript", "Tailwind CSS", "LocalStorage"],
+        image: "https://picsum.photos/600/400?random=5",
+        github: "https://github.com/Jaithra-dev"
+    },
+    {
+        title: "Real-Time Chat Application",
+        desc: "Multi-room real-time chat platform with WebSocket integration, message persistence, typing indicators and user presence features.",
+        tech: ["Node.js", "Socket.IO", "Express", "MongoDB"],
+        image: "https://picsum.photos/600/400?random=6",
+        github: "https://github.com/Jaithra-dev"
+    },
+    {
+        title: "Portfolio Dashboard with Data Visualization",
+        desc: "Interactive personal dashboard displaying skills, project metrics, and achievements through dynamic charts and data visualization components.",
+        tech: ["D3.js", "Chart.js", "JavaScript", "CSS Grid"],
+        image: "https://picsum.photos/600/400?random=7",
+        github: "https://github.com/Jaithra-dev"
+    }
+];
+
+const achievements = [
+    {
+        title: "Google Gemini Campus Ambassador",
+        desc: "Selected as a campus ambassador for Google's Gemini AI initiative, representing Thiagarajar College of Engineering."
+    },
+    {
+        title: "Diploma CGPA 9.98/10",
+        desc: "Achieved an exceptional CGPA of 9.98 out of 10 in Diploma in Computer Engineering."
+    },
+    {
+        title: "50+ DSA Problems Solved",
+        desc: "Actively solving data structures and algorithms problems on competitive programming platforms."
+    },
+    {
+        title: "Hackathon Participant",
+        desc: "Regular participant in national-level hackathons, building innovative AI/ML solutions under time constraints."
+    },
+    {
+        title: "Research Paper Contributor",
+        desc: "Contributing to research projects in medical image analysis and LLM verification domains."
+    },
+    {
+        title: "Technical Workshop Organizer",
+        desc: "Organized and led technical workshops on AI/ML, deep learning and modern software development practices."
+    }
+];
+
+const researchInterests = [
+    {
+        title: "Medical Image Analysis",
+        desc: "Application of deep learning techniques for diagnostic imaging, anomaly detection and computer-aided diagnosis systems."
+    },
+    {
+        title: "LLM Verification & Alignment",
+        desc: "Developing methods to verify LLM outputs, detect hallucinations and ensure factual consistency in generative AI systems."
+    },
+    {
+        title: "Generative AI Applications",
+        desc: "Exploring practical applications of generative models including GANs, VAEs and transformer-based architectures."
+    },
+    {
+        title: "Deep Learning Architectures",
+        desc: "Designing and optimizing neural network architectures for computer vision, NLP and multi-modal learning tasks."
+    },
+    {
+        title: "Intelligent Systems",
+        desc: "Building end-to-end intelligent systems that combine perception, reasoning and decision-making capabilities."
+    },
+    {
+        title: "Software Engineering for AI",
+        desc: "Exploring best practices for developing robust, scalable and maintainable AI/ML software systems."
+    }
+];
+
+const contactInfo = [
+    { icon: "fas fa-envelope", label: "Email", value: "jaithramanikandan@gmail.com", href: "mailto:jaithramanikandan@gmail.com" },
+    { icon: "fab fa-linkedin", label: "LinkedIn", value: "linkedin.com/in/jaithra-tm", href: "https://linkedin.com/in/jaithra-tm" },
+    { icon: "fab fa-github", label: "GitHub", value: "github.com/Jaithra-dev", href: "https://github.com/Jaithra-dev" },
+    { icon: "fas fa-phone-alt", label: "Phone", value: "+91 75985 21009", href: "tel:+917598521009" }
+];
+
+// ─── RENDER FUNCTIONS ───
+
+function renderAboutFacts(items) {
+    return items.map(f => `
+        <div class="flex justify-between items-center border-b border-gray-700/20 pb-2">
+            <span class="text-gray-400 text-sm">${f.label}</span>
+            <span class="text-white font-medium text-sm">${f.value}</span>
+        </div>
+    `).join('');
+}
+
+function renderExperience(items) {
+    return items.map(e => `
+        <div class="glass-card p-6 space-y-3">
+            <div class="flex items-start justify-between">
+                <h3 class="text-lg font-semibold">${e.title}</h3>
+                <span class="text-xs text-violet-400 font-medium whitespace-nowrap">${e.period}</span>
+            </div>
+            <p class="text-cyan-400 text-sm font-medium">${e.org}</p>
+            <p class="text-gray-400 text-sm leading-relaxed">${e.desc}</p>
+        </div>
+    `).join('');
+}
+
+function renderSkills(items) {
+    return items.map(s => `
+        <div class="glass-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">${s.name}</span>
+                <span class="text-xs text-gray-500">${s.level}%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill bg-gradient-to-r ${s.color}" style="width: ${s.level}%"></div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderProjects(items) {
+    return items.map((p, i) => `
+        <div class="project-card flex flex-col h-full">
+            <div class="relative overflow-hidden aspect-video">
+                <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#111526] via-transparent to-transparent"></div>
+            </div>
+            <div class="p-5 flex flex-col flex-1 space-y-3">
+                <h3 class="text-lg font-semibold leading-tight">${p.title}</h3>
+                <p class="text-gray-400 text-sm leading-relaxed flex-1">${p.desc}</p>
+                <div class="flex flex-wrap gap-2">
+                    ${p.tech.map(t => `<span class="skill-tag text-xs">${t}</span>`).join('')}
+                </div>
+                <a href="${p.github}" target="_blank" class="inline-flex items-center gap-2 text-sm text-violet-400 hover:text-cyan-400 transition-colors mt-2">
+                    <i class="fab fa-github"></i> View on GitHub
+                </a>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderAchievements(items) {
+    return items.map(a => `
+        <div class="glass-card p-6 space-y-2">
+            <div class="flex items-start gap-3">
+                <span class="text-violet-400 mt-1"><i class="fas fa-trophy text-sm"></i></span>
+                <div>
+                    <h3 class="text-base font-semibold">${a.title}</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mt-1">${a.desc}</p>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderResearch(items) {
+    return items.map(r => `
+        <div class="glass-card p-6 space-y-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-500/20 to-cyan-500/20 flex items-center justify-center text-violet-400">
+                <i class="fas fa-microchip"></i>
+            </div>
+            <h3 class="text-lg font-semibold">${r.title}</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">${r.desc}</p>
+        </div>
+    `).join('');
+}
+
+function renderContact(items) {
+    return items.map(c => `
+        <a href="${c.href}" target="_blank" class="flex items-center gap-3 text-gray-300 hover:text-white transition-colors group">
+            <span class="w-10 h-10 rounded-full bg-violet-500/10 flex items-center justify-center text-violet-400 group-hover:bg-violet-500/20 transition-colors"><i class="${c.icon}"></i></span>
+            <span class="text-sm">${c.value}</span>
+        </a>
+    `).join('');
+}
+
+// ─── MOUNT ───
+
+document.getElementById('about-facts').innerHTML = renderAboutFacts(aboutFacts);
+document.getElementById('experience-list').innerHTML = renderExperience(experiences);
+document.getElementById('skills-grid').innerHTML = renderSkills(skillsData);
+document.getElementById('projects-grid').innerHTML = renderProjects(projects);
+document.getElementById('achievements-list').innerHTML = renderAchievements(achievements);
+document.getElementById('research-grid').innerHTML = renderResearch(researchInterests);
+document.getElementById('contact-links').innerHTML = renderContact(contactInfo);
+
+// ─── EVENT DELEGATION ───
+
+document.addEventListener('click', function(e) {
+    // Smooth scroll for navigation links (both desktop and mobile)
+    const navLink = e.target.closest('[data-section]');
+    if (navLink) {
+        e.preventDefault();
+        const sectionId = navLink.getAttribute('data-section');
+        const target = document.getElementById(sectionId);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        // Close mobile menu if open
+        const menu = document.getElementById('mobile-menu');
+        if (menu && menu.classList.contains('open')) {
+            menu.classList.remove('open');
+        }
+    }
+
+    // Resume button clicks
+    if (e.target.closest('#nav-resume-btn') || e.target.closest('#hero-resume-btn') || e.target.closest('#mobile-resume-btn')) {
+        e.preventDefault();
+        // Placeholder: in production, link to actual resume PDF
+        alert('Resume download will be available soon. Contact via email for a copy.');
+    }
+});
+
+// Mobile menu toggle
+document.getElementById('mobile-menu-btn').addEventListener('click', function(e) {
+    e.stopPropagation();
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('open');
+    const icon = this.querySelector('i');
+    if (menu.classList.contains('open')) {
+        icon.className = 'fas fa-times';
+    } else {
+        icon.className = 'fas fa-bars';
+    }
+});
+
+// ─── HERO CANVAS (Neural Network Visualization) ───
+
+(function initHeroCanvas() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        W = rect.width * dpr;
+        H = rect.height * dpr;
+        canvas.width = W;
+        canvas.height = H;
+        canvas.style.width = rect.width + 'px';
+        canvas.style.height = rect.height + 'px';
+        ctx.scale(dpr, dpr);
+    }
+
+    const nodes = [];
+    const NUM_NODES = 60;
+    const CONNECTION_RADIUS = 120;
+
+    function initNodes() {
+        nodes.length = 0;
+        for (let i = 0; i < NUM_NODES; i++) {
+            nodes.push({
+                x: Math.random() * (W || 500),
+                y: Math.random() * (H || 400),
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: (Math.random() - 0.5) * 0.6,
+                r: Math.random() * 2 + 1.5,
+                pulse: Math.random() * 100
+            });
+        }
+    }
+
+    function drawConnections() {
+        for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+                const dx = nodes[i].x - nodes[j].x;
+                const dy = nodes[i].y - nodes[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < CONNECTION_RADIUS) {
+                    const alpha = (1 - dist / CONNECTION_RADIUS) * 0.25;
+                    ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(nodes[i].x, nodes[i].y);
+                    ctx.lineTo(nodes[j].x, nodes[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function drawNodes(time) {
+        for (const n of nodes) {
+            const glow = Math.sin(time * 0.002 + n.pulse) * 0.3 + 0.7;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(139, 92, 246, ${glow * 0.8})`;
+            ctx.fill();
+
+            // Glow
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r * 3, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(139, 92, 246, ${glow * 0.1})`;
+            ctx.fill();
+        }
+    }
+
+    function updateNodes() {
+        const w = W / (window.devicePixelRatio || 1);
+        const h = H / (window.devicePixelRatio || 1);
+        for (const n of nodes) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+            n.x = Math.max(0, Math.min(w, n.x));
+            n.y = Math.max(0, Math.min(h, n.y));
+        }
+    }
+
+    let animId;
+
+    function animate(time) {
+        ctx.clearRect(0, 0, W / (window.devicePixelRatio || 1), H / (window.devicePixelRatio || 1));
+        drawConnections();
+        drawNodes(time);
+        updateNodes();
+        animId = requestAnimationFrame(animate);
+    }
+
+    function start() {
+        resize();
+        initNodes();
+        if (animId) cancelAnimationFrame(animId);
+        animate(0);
+    }
+
+    window.addEventListener('resize', start);
+    start();
+
+    // Cleanup if needed (not strictly necessary for portfolio)
+})();
+</script>
+</body>
+</html>
